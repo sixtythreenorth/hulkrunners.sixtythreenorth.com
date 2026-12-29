@@ -74,26 +74,28 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 .ledge h1 { margin: clamp(-120px, -9vw, -56px) 0 0; }
 .ledge h1 img { width: min(100%, 640px); }
 .tag { margin-top: 14px; font-size: clamp(19px, 1.9vw, 24px); font-weight: 500; color: #fff; line-height: 1.3; }
-.soon { margin-top: 12px; display: inline-block; background: var(--plate); color: #fff; font-weight: 600; font-size: 16px; padding: 6px 14px; }
 .download { padding-top: clamp(24px, 3vw, 36px); }
-/* The download is one button to the game's itch.io page, with the systems in small text under its name. */
+/* The download is one button to the game's itch.io page, with the systems in small text under its name.
+   Steam stands beside it in the same size and shape, dark gray and without a link until its store page is there. */
+.gets { display: flex; flex-wrap: wrap; gap: 12px; }
 .dl {
   --cut: 10px;
+  flex: 1 1 180px; max-width: 246px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  width: 246px; max-width: 100%; min-height: 66px; padding: 9px 8px;
+  min-height: 66px; padding: 9px 8px;
   background: var(--cyan); color: #04161D; font-size: 17px; line-height: 1.2; font-weight: 700; text-align: center; text-decoration: none;
   clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
 }
 .dl small { font-size: 14px; font-weight: 500; }
 .dl:hover { background: var(--cyan-lit); color: #04161D; }
 .dl:focus-visible { outline: none; box-shadow: inset 0 0 0 3px #fff; }
+.dl.later, .dl.later:hover { background: var(--plate); color: #fff; cursor: default; text-wrap: balance; }
 .notes { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--soft); max-width: 40em; text-wrap: pretty; }
 .notes + .notes { margin-top: 8px; }
 
 /* One reel: the video with sound starts from the first screen. Its button sits on the ledge under the lead line,
    outlined so the download stays the loudest, and it plays in a player over the page at half volume. */
 .acts { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.acts .soon { margin-top: 0; }
 .play {
   --cut: 10px;
   position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 18px;
@@ -189,7 +191,7 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 }
 @media (max-width: 520px) {
   body { font-size: 17px; }
-  .dl { width: min(289px, 100%); }
+  .dl { flex-basis: 100%; max-width: 289px; }
 }
 </style>
 </head>
@@ -208,12 +210,14 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
       <h1><img src="assets/hulkrunners-logo-1262.webp" srcset="assets/hulkrunners-logo-631.webp 631w, assets/hulkrunners-logo-1262.webp 1262w" sizes="(max-width: 860px) 90vw, 640px" width="1262" height="304" alt="Hulkrunners"></h1>
       <p class="tag">A co-op space looter-shooter for one to six pilots.</p>
       <div class="acts">
-        <a class="play" href="hulkrunners-demo.mp4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 2v16l13.5-8z"/></svg>Watch gameplay</a>
-        <p class="soon">Coming to Steam soon</p>
+        <a class="play" href="hulkrunners-demo.mp4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 2v16l13.5-8z"/></svg>Watch trailer</a>
       </div>
     </div>
     <section class="download" id="download" aria-label="Download the alpha">
-      <a class="dl" href="https://sixtythreenorth.itch.io/hulkrunners">Download on itch.io <small>Windows and macOS</small></a>
+      <div class="gets">
+        <a class="dl" href="https://sixtythreenorth.itch.io/hulkrunners">Download on itch.io <small>Windows and macOS</small></a>
+        <p class="dl later">Coming to Steam soon</p>
+      </div>
       <p class="notes">This is a private alpha for our invited testers, so expect bugs. Break things, then tell us about it on Discord. The download asks for the password we sent you.</p>
     </section>
   </div>
